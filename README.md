@@ -2,11 +2,11 @@
 
 # QuiverAI for Cursor
 
-Generate, vectorize, animate, and edit SVG assets with Arrow 2 through the hosted [QuiverAI](https://quiver.ai) MCP server, right from Cursor.
+Generate, vectorize, animate, and edit SVG assets through the hosted [QuiverAI](https://quiver.ai) MCP server, right from Cursor.
 
 ## What it does
 
-- SVG, vector, icon, logo, and illustration work with Arrow 2, QuiverAI's flagship vector model, from a text prompt or reference images
+- SVG, vector, icon, logo, and illustration work from a text prompt or reference images
 - Raster-to-SVG vectorization into editable SVGs you can refine, scale, and reuse
 - Micro animations that bring motion to static SVG assets, for logo reveals, loading states, and animated icons
 - Instruction-based edits of existing SVGs, in a Chat that continues in the QuiverAI app

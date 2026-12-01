@@ -37,7 +37,7 @@ QuiverAI works as a Chat. You send a prompt to a Chat, the Chat runs one **turn*
 
 ## Core workflow
 
-1. Call `list_models` before choosing a model unless the user named one. Omit `model` to use the model the app marks as the default.
+1. Call `list_models` before choosing a model unless the user named one. Omit `model` to use the model the app marks as the default. For icons or an Icon set, pass a model that `list_models` marks for icons.
 2. If the user provides or asks to use a reference or source image, pass it in `images` as `{ "url": "https://...", "filename": "reference.png" }`, `{ "base64": "...", "mediaType": "image/png", "filename": "reference.png" }`, or `{ "uploadId": "..." }`. `filename` is optional. QuiverAI fetches or decodes non-upload sources, validates them, and stores them. Send up to 4 images per prompt.
 3. Call `send_prompt` with the request in `prompt`. Describe the job in words: a new design, vectorizing the attached raster image, editing the attached SVG, animating an existing Artifact. There is no separate tool per kind of work.
 4. Give `send_prompt` an `idempotencyKey` that is new for each user request (1 to 200 characters, for example a short unique string). If a call times out or you are not sure it arrived, repeat it with the **same** key and the **same inputs** (same prompt, same `chatId`, same `images`; images may be fetched again): QuiverAI returns the same turn and does not bill it twice. A used key names its original turn in that Chat, so a changed request, or the same request in another Chat, needs a new key. Repeating a key returns that turn as it ended, failed or cancelled included; to try again after a failure, send the prompt with a new `idempotencyKey`. Use a **new** key for the next user request, including a follow-up in the same Chat.
@@ -59,7 +59,7 @@ Use `search_library` when the user wants to find something they already made.
 
 - Inspect each `list_models` entry's `access` field before selecting a model. Use models with `access.state: "ok"` directly. If a model is `locked`, explain that it requires one of `requiredPlans` or on-demand credits before using it.
 - Operation-level `availability` is the source of truth: if an operation reports `"locked"`, report the plan or credit requirement instead of calling the tool.
-- Prefer the default model that `list_models` marks. Pass `model` only when the user asks for a specific model or you have a reason, and only with a value from `list_models`. Arrow 2 (`arrow-2`) is the flagship vector model.
+- For icons or an Icon set, pass a model that `list_models` marks for icons. Otherwise prefer the default model that `list_models` marks. Pass `model` only when the user asks for a specific model or you have a reason, and only with a value from `list_models`.
 - An unknown or retired model ID is refused. Do not guess model IDs.
 
 ## Prompt Craft
