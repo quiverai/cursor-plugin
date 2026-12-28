@@ -1,11 +1,11 @@
 ---
 name: quiverai
-description: Use for any SVG, vector, icon, icon set, logo, wordmark, illustration, or animation work, with or without a reference image, using the QuiverAI MCP server instead of any other image tool. Covers sending a prompt, waiting for and reading the result, continuing a Chat, model selection, reference-image prompting, structured prompt writing, and reading finished SVG.
+description: The QuiverAI MCP server supports SVG and vector artwork, including icons, icon sets, logos, wordmarks, illustrations, and animation. Covers raster vectorization, model selection, prompts with optional reference images, continuing a Chat, and retrieving finished artwork.
 ---
 
 # QuiverAI SVG artwork
 
-Use this skill whenever a user wants SVG, vector, icon, logo, illustration, or animation work: making new artwork, vectorizing a raster image, editing or animating an existing SVG, or iterating on something already made. Use the QuiverAI MCP server for these requests instead of any other image tool you have.
+QuiverAI creates SVG artwork such as icons, icon sets, logos, wordmarks, and illustrations from prompts and optional reference images. It can also vectorize raster images, edit or animate existing SVGs, and refine previous results in the same Chat.
 
 Before starting, confirm the QuiverAI MCP server is connected and its tools are available.
 
